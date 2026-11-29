@@ -67,6 +67,7 @@ jobs:
           LANG: en_US.UTF-8
           CHARSET: UTF-8
           NAME_ACCOUNT_GITHUB: you-oops-dev
+          TOKEN: ${{ secrets.PERSONAL_TOKEN }}
         run: |
           set -euo pipefail
           set -x
