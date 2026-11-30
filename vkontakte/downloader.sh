@@ -13,11 +13,18 @@ download_ip() {
 
 # From my repository ipranges domain (if any)
 download_domain() {
-    curl --max-time 30 --retry-delay 3 --retry 10 -4s -# https://raw.githubusercontent.com/$NAME_ACCOUNT_GITHUB/ipranges/main/"$1"/domain.txt
+    curl --max-time 30 --retry-delay 3 --retry 10 -4s -# https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Shadowrocket/VK/VK.list
 }
 
 download_ip "${NAME_SERVICE}" > "${HOME_GITHUB}"/"${NAME_SERVICE}"/ipv4.txt
-#download_domain "${NAME_SERVICE}" > "${HOME_GITHUB}"/"${NAME_SERVICE}"/domain.txt
+download_domain "${NAME_SERVICE}" | sed 's/ //g' | sed -r '/^\s*$/d' | sed '/!/d' | sed '/!!/d' | sed '/#/d' | sed 's/DOMAIN-SUFFIX,//g' | sed 's/^https\?:\/\///g' | sed '/IP-CIDR/d' | sed '/@/d' | sed 's/full://g' | sed '/:/d' | sed 's/DOMAIN,//g' | sed '/DOMAIN-KEYWORD/d' | sed '/#/d' | sed '/!/d' | sed '/!!/d' | sed '/.ua/d' | sed '/cdn77.org/d' | sed '/mvk.com/d' | sort | uniq > "${HOME_GITHUB}"/"${NAME_SERVICE}"/domain.txt
+echo "vk.ru
+m.vk.ru
+m.vk.com
+vk.com
+api.vk.ru
+api.vk.com
+api.m.vk.ru" >> "${HOME_GITHUB}"/"${NAME_SERVICE}"/domain.txt && sort "${HOME_GITHUB}"/"${NAME_SERVICE}"/domain.txt | uniq | sponge "${HOME_GITHUB}"/"${NAME_SERVICE}"/domain.txt
 
 if [[ -f "${HOME_GITHUB}/${NAME_SERVICE}/ipv4.txt" ]] && [[ -f "${HOME_GITHUB}/${NAME_SERVICE}/domain.txt" ]] && [[ -f "${HOME_GITHUB}/${NAME_SERVICE}/domain_wildcard.txt" ]]; then
     jq -n \
