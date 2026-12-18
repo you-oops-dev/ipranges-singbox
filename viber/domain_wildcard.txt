@@ -1,0 +1,6 @@
+.viber.com
+.viber.co
+.viber.co.jp
+.viber.me
+.vbcdn.com
+.vbcdn.net
