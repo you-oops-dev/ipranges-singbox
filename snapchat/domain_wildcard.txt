@@ -1,0 +1,8 @@
+.snapchat.com
+.snap.com
+.sc-cdn.net
+.sc-static.net
+.sc-gw.com
+.snap-dev.net
+.snapads.com
+.snapkit.co
