@@ -1,0 +1,8 @@
+.signal.org
+.signal.me
+.signal.art
+.signal.group
+.signal.link
+.signal.tube
+.signalusers.org
+.whispersystems.org
