@@ -16,7 +16,7 @@ download_domain() {
     curl --max-time 30 --retry-delay 3 --retry 10 -4s -# https://raw.githubusercontent.com/$NAME_ACCOUNT_GITHUB/ipranges/refs/heads/main/country/domain.txt
 }
 
-download_ip "${NAME_SERVICE}" > "${HOME_GITHUB}"/country/"${NAME_SERVICE}"/ipv4.txt
+download_ip "${NAME_SERVICE}" | sed '/^not found$/d;/^[[:space:]]*$/d' > "${HOME_GITHUB}"/country/"${NAME_SERVICE}"/ipv4.txt
 #download_domain "${NAME_SERVICE}" > "${HOME_GITHUB}"/country/"${NAME_SERVICE}"/domain.txt
 
 if [[ -f "${HOME_GITHUB}/country/${NAME_SERVICE}/ipv4.txt" ]] && [[ -f "${HOME_GITHUB}/country/${NAME_SERVICE}/domain.txt" ]] && [[ -f "${HOME_GITHUB}/country/${NAME_SERVICE}/domain_wildcard.txt" ]]; then
